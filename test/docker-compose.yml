@@ -1,0 +1,45 @@
+ersion: '3.8'
+
+services:
+  # 1. Наш код (Laravel)
+  laravel-app:
+    build: .
+    container_name: my-laravel
+    volumes:
+      - .:/app
+    ports:
+      # Лара будет доступна на порту 8080 (так как 8000 займет центрифуга)
+      - "8080:8000"
+    depends_on:
+      - postgres-db
+      - centrifugo
+
+  # 2. База данных
+  postgres-db:
+    image: postgres:14-alpine
+    container_name: my-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: laravel_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 3. Центрифуга
+  centrifugo:
+    image: centrifugo/centrifugo:v5
+    container_name: my-centrifugo
+    volumes:
+      - ./config.json:/centrifugo/config.json
+    command: centrifugo -c config.json
+    ports:
+      - "8000:8000"
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+volumes:
+  postgres_data:

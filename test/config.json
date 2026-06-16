@@ -1,0 +1,7 @@
+{
+  "v3_use_offset": true,
+  "token_hmac_secret_key": "secret-jwt-key",
+  "admin_password": "admin",
+  "admin_secret": "admin-secret",
+  "api_key": "my-super-secret-api-key"
+}
